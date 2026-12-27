@@ -1,3 +1,4 @@
+local lane_sorter = require("lane-sorter-control")
 local diverters = require("belt-diverter-control")
 local frame_name = "qol-logistics-diverter-config"
 
@@ -50,6 +51,7 @@ local function show(player, entity)
 end
 
 script.on_event(defines.events.on_gui_opened, function(event)
+  lane_sorter.on_opened(event)
   if not diverters.is_diverter(event.entity) then return end
   if not (storage.belt_diverters and storage.belt_diverters[event.entity.unit_number]) then
     diverters.register(event.entity)
@@ -91,10 +93,14 @@ script.on_event(defines.events.on_gui_elem_changed, function(event)
 end)
 
 script.on_event(defines.events.on_gui_checked_state_changed, function(event)
-  local unit = event.element.tags.diverter_mode
+  lane_sorter.on_changed(event)
+  -- Changing input-block mode can rebuild the sorter panel and destroy its checkbox.
+  local element = event.element
+  if not element or not element.valid then return end
+  local unit = element.tags.diverter_mode
   local state = unit and storage.belt_diverters[unit]
   if not state or not diverters.is_diverter(state.entity) then return end
-  state.round_robin = event.element.state
+  state.round_robin = element.state
   if state.round_robin and not state.round_robin_initialized then
     local filter = state.entity.get_filter(1) or state.entity.get_filter(2)
     state.round_robin_item = filter and filter.name

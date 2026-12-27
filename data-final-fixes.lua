@@ -15,19 +15,21 @@ local unlocks_by_recipe = {}
 local loader_by_belt = {}
 local generated = {}
 
--- Nudge the housing seven sprite pixels toward its belt opening.
-local housing_shift = 7 / 32
-local housing_shifts = {{0, housing_shift}, {-housing_shift, 0},
-  {0, -housing_shift}, {housing_shift, 0}}
+-- Use a compact version of the steel hood shared with the Train Loader.
+local housing_shift = 4 / 32
+local housing_lift = 2 / 32
+local horizontal_drop = 3 / 32 - housing_lift
+local housing_shifts = {{0, housing_shift - housing_lift}, {-housing_shift, horizontal_drop},
+  {0, -housing_shift - housing_lift}, {housing_shift, horizontal_drop}}
 
 local function housing_frame(index)
   return {
-    filename = "__qol-logistics__/graphics/loader-housing.png",
-    width = 128,
-    height = 128,
-    x = 128 * index,
+    filename = "__qol-logistics__/graphics/compact-loader-housing.png",
+    width = 96,
+    height = 96,
+    x = 96 * index,
     shift = housing_shifts[index + 1],
-    scale = 0.5
+    scale = 0.55
   }
 end
 
@@ -252,3 +254,9 @@ end
 require("shipping-packer")
 require("gravel-path")
 require("burner-generator")
+
+-- Older Blood's Industry versions install the same art later in data-final-fixes.
+local industry = mods["bloods-industry"]
+local legacy = industry and (industry:match("^0%.[12]%.") or
+  (tonumber(industry:match("^0%.3%.(%d+)$")) or math.huge) < 36)
+if not legacy then require("qol-tier-graphics") end

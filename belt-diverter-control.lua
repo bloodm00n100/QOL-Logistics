@@ -164,8 +164,13 @@ local function update_tread(state)
   end
   -- The item layer lies between the animated tread and the housing.
   if not state.housing or not state.housing.valid then
+    local metadata = prototypes.mod_data["qol-logistics-graphics"]
+    local style = metadata and metadata.data[entity.name]
+    local housing = style and style.housing
     state.housing = rendering.draw_sprite{
-      sprite = "qol-logistics-belt-diverter-housing",
+      sprite = housing or "qol-logistics-belt-diverter-housing",
+      orientation_target = housing and entity or nil,
+      use_target_orientation = housing ~= nil,
       target = entity,
       surface = entity.surface,
       render_layer = "lower-object"

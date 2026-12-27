@@ -1,4 +1,47 @@
 ---------------------------------------------------------------------------------------------------
+Version: 1.29.13
+  Graphics:
+    - Added distinct housings and icons for yellow, red, blue and green Belt Loaders, Train Loaders, Lane Sorters and Belt Diverters.
+    - Numbered badges show belt speed tiers on placed machines and icons. Modded belt speeds receive matching tier numbers.
+    - Artwork now loads directly from QOL Logistics. Older Blood's Industry versions continue to supply their own overlays until updated.
+---------------------------------------------------------------------------------------------------
+Version: 1.29.12
+  Bugfixes:
+    - Fixed output from input-blocked Lane Sorters into 90-degree belt turns.
+  Graphics:
+    - Raised Adaptive Belt Loader housings slightly.
+    - Animated the belt tread on Lane Sorters in input-block mode.
+---------------------------------------------------------------------------------------------------
+Version: 1.29.11
+  Graphics:
+    - Increased Adaptive Belt Loader housing size by 10 percent.
+---------------------------------------------------------------------------------------------------
+Version: 1.29.10
+  Graphics:
+    - Restored the Lane Sorter side housing and full belt tread in input-block mode in all directions.
+---------------------------------------------------------------------------------------------------
+Version: 1.29.9
+  Bugfixes:
+    - Prevented a crash when toggling Lane Sorter input blocking rebuilds its settings panel.
+---------------------------------------------------------------------------------------------------
+Version: 1.29.8
+  Features:
+    - Added optional strict input-lane blocking to the Lane Sorter settings.
+---------------------------------------------------------------------------------------------------
+Version: 1.29.7
+  Graphics:
+    - Widened and aligned the Adaptive Belt Loader housing to cover the belt tread.
+---------------------------------------------------------------------------------------------------
+Version: 1.29.6
+  Changes:
+    - Moved Lane Sorter output blocking to a checkbox and side picker in the settings panel.
+---------------------------------------------------------------------------------------------------
+Version: 1.29.5
+  Features:
+    - Lane Sorters can block either output lane with Shift + B.
+  Graphics:
+    - Gave Adaptive Belt Loaders a compact version of the Train Loader housing.
+---------------------------------------------------------------------------------------------------
 Version: 1.29.4
   Features:
     - Added Lane Sorters that filter one item onto a chosen lane of a single belt.

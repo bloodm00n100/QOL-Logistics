@@ -1,3 +1,5 @@
+local tiers = require("qol-tier-control")
+local lane_input_gate = require("lane-input-gate")
 local diverters = require("belt-diverter-control")
 require("belt-diverter-gui")
 
@@ -81,6 +83,7 @@ local function place_train_loader(event)
     return
   end
 
+  tiers.track(platform)
   local belt_name = platform.name:sub(#storage_prefix + 1)
   local direction = platform.direction
   local vertical = direction == defines.direction.north or direction == defines.direction.south
@@ -150,8 +153,20 @@ script.on_event(defines.events.on_force_created, function(event)
   grant_circuit_research(event.force)
 end)
 
-script.on_init(function()
+local function adopt_graphics()
+  -- Recreate existing diverter overlays after changing the artwork provider.
+  for _, state in pairs(storage.belt_diverters or {}) do
+    if state.housing and state.housing.valid then state.housing.destroy() end
+    if state.tread and state.tread.valid then state.tread.destroy() end
+    state.housing, state.tread, state.tread_direction = nil, nil, nil
+  end
   diverters.adopt()
+  tiers.rescan()
+end
+
+script.on_init(function()
+  adopt_graphics()
+  lane_input_gate.adopt()
   grant_starting_research()
   unlock_researched_recipes()
   for _, force in pairs(game.forces) do
@@ -176,15 +191,26 @@ end)
 script.on_event({
   defines.events.on_built_entity,
   defines.events.on_robot_built_entity,
+  defines.events.on_space_platform_built_entity,
   defines.events.script_raised_built,
   defines.events.script_raised_revive,
   defines.events.on_entity_cloned
 }, function(event)
-  diverters.register(event.destination or event.entity or event.created_entity)
+  local entity = event.destination or event.entity or event.created_entity
+  tiers.track(entity)
+  diverters.register(entity)
+  lane_input_gate.register(entity)
   place_train_loader(event)
 end)
 
 script.on_event(defines.events.on_object_destroyed, function(event)
+  tiers.destroyed(event)
+  if storage.lane_gate_settings then
+    storage.lane_gate_settings[event.registration_number] = nil
+  end
+  if storage.lane_sorter_previous then
+    storage.lane_sorter_previous[event.registration_number] = nil
+  end
   local platforms = storage.train_loaders
   local outlets = platforms and platforms[event.registration_number]
   if not outlets then
@@ -230,7 +256,8 @@ script.on_event("adaptive-train-loader-toggle", function(event)
 end)
 
 script.on_configuration_changed(function()
-  diverters.adopt()
+  adopt_graphics()
+  lane_input_gate.adopt()
   grant_starting_research()
   unlock_researched_recipes()
   for _, force in pairs(game.forces) do
@@ -255,4 +282,5 @@ local update_train_buffers = require("train-buffer")
 script.on_event(defines.events.on_tick, function(event)
   update_train_buffers(event)
   diverters.tick()
+  lane_input_gate.tick()
 end)

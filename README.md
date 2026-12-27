@@ -1,5 +1,9 @@
 # QOL Logistics
 
+Belt Loaders, Train Loaders, Lane Sorters and Belt Diverters use tier-specific
+artwork for standard belts. The number on each machine and icon follows belt
+speed, including compatible modded belts. Blood's Industry is optional.
+
 A Factorio 2.1 mod for the base game and Space Age. Put the ZIP, still zipped,
 in your Factorio mods folder, start Factorio, and enable QOL Logistics.
 
@@ -34,6 +38,14 @@ Place it inline on a straight belt and open its settings.
 Select an item filter and choose its output side. For example, set **Stone**
 to the left to send stone left and iron ore (and any other unfiltered items)
 right. Lanes are relative to the direction the belt moves.
+
+Open the sorter, check **Block one output lane**, and choose the left or right
+output. All items share the open lane while the block is enabled. Unchecking
+the box restores your previous filter.
+
+Check **Also block the matching input lane** to leave that input queued and
+pass only the other lane. Switching input-block mode may drop items already
+inside the sorter onto the ground.
 
 </details>
 
